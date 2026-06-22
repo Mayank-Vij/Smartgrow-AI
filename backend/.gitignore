@@ -1,0 +1,36 @@
+# ── SECRETS (most critical) ──
+.env
+.env.local
+.env.production
+*.env
+
+# ── Python ──
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.Python
+
+# ── Database files (local SQLite if you switch) ──
+*.db
+*.sqlite
+*.sqlite3
+
+# ── IDE ──
+.vscode/
+.idea/
+*.suo
+*.user
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs ──
+*.log
+uvicorn.log

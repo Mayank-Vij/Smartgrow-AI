@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGrow AI | Wealth Intelligence Platform</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- ===========================
+     SIDEBAR
+=========================== -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+
+        <div class="logo-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32">
+                <path d="M5 24L12 16L17 20L26 8"
+                      stroke="#3B82F6"
+                      stroke-width="2.5"
+                      fill="none"/>
+            </svg>
+        </div>
+
+        <div class="brand-block">
+            <span class="brand-title">SmartGrow</span>
+            <span class="brand-accent">AI</span>
+        </div>
+
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <a class="nav-item active" data-section="overview">
+            <span>Overview</span>
+        </a>
+
+        <a class="nav-item" data-section="portfolio">
+            <span>Portfolio</span>
+        </a>
+
+        <a class="nav-item" data-section="signals">
+            <span>AI Signals</span>
+        </a>
+
+        <a class="nav-item" data-section="market">
+            <span>Market Intelligence</span>
+        </a>
+
+        <a class="nav-item" data-section="trading">
+            <span>Trading</span>
+        </a>
+
+        <a class="nav-item" data-section="analytics">
+            <span>Analytics</span>
+        </a>
+
+        <a class="nav-item" data-section="watchlist">
+            <span>Watchlist</span>
+        </a>
+
+        <a class="nav-item" data-section="settings">
+            <span>Settings</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+        <button class="logout-item" onclick="logout()">
+            Sign Out
+        </button>
+
+    </div>
+
+</aside>
+
+<!-- ===========================
+     MAIN WRAPPER
+=========================== -->
+
+<div class="main-wrapper">
+
+<!-- ===========================
+     TOPBAR
+=========================== -->
+
+<header class="topbar">
+
+    <div class="topbar-left">
+
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="ticker"
+                placeholder="Search ticker (TCS, RELIANCE, INFY)"
+                onkeydown="if(event.key==='Enter') searchStock()">
+
+            <button onclick="searchStock()">
+                Search
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="topbar-right">
+
+        <div class="market-status">
+
+            <span class="live-dot"></span>
+
+            NSE LIVE
+
+        </div>
+
+        <div class="portfolio-pill">
+
+            Portfolio
+
+            <span id="totalPortfolioValue">
+                ₹ --
+            </span>
+
+        </div>
+
+        <div class="user-card">
+
+            <div class="avatar">
+                SG
+            </div>
+
+            <div>
+
+                <div id="userEmail">
+                    Investor
+                </div>
+
+                <div class="user-role">
+                    AI Trader
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ===========================
+     PAGE HEADER
+=========================== -->
+
+<section class="hero-section">
+
+    <div class="hero-left">
+
+        <h1 id="welcomeUser">
+         Welcome Investor
+        </h1>
+
+        <p>
+            AI-powered insights for smarter investing,
+            portfolio optimization, and predictive market intelligence.
+        </p>
+
+    </div>
+
+    <div class="hero-right">
+
+        <div class="market-card">
+
+            <span>NIFTY 50</span>
+
+           <h2 id="niftyValue">
+    Loading...
+</h2>
+
+<span
+    id="niftyChange"
+    class="positive">
+
+    Loading...
+
+</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===========================
+     KPI SECTION
+=========================== -->
+
+<section class="kpi-grid">
+
+    <div class="kpi-card glass-card">
+
+        <div class="kpi-title">
+            Portfolio Value
+        </div>
+
+        <div class="kpi-value"
+             id="kpiPortfolioValue">
+            ₹0
+        </div>
+
+        <div class="kpi-delta"
+             id="kpiPortfolioDelta">
+            Loading...
+        </div>
+
+    </div>
+
+    <div class="kpi-card glass-card">
+
+        <div class="kpi-title">
+            Today's P&L
+        </div>
+
+        <div class="kpi-value"
+             id="kpiPnLValue">
+            ₹0
+        </div>
+
+        <div class="kpi-delta"
+             id="kpiPnLDelta">
+            Loading...
+        </div>
+
+    </div>
+
+    <div class="kpi-card glass-card">
+
+        <div class="kpi-title">
+            AI Confidence
+        </div>
+
+    <div class="kpi-card glass-card">
+
+    <div class="kpi-title">
+        Live Price
+    </div>
+
+    <div
+        class="kpi-value"
+        id="livePrice">
+
+        ₹ --
+
+    </div>
+
+    <div
+        class="kpi-delta"
+        id="priceChange">
+
+        0%
+
+    </div>
+
+</div>
+
+        <div class="kpi-value"
+             id="kpiAIValue">
+            --
+        </div>
+
+        <div class="kpi-delta"
+             id="kpiAIDelta">
+            Waiting for Signal
+        </div>
+
+    </div>
+
+    <div class="kpi-card glass-card">
+
+        <div class="kpi-card glass-card">
+
+    <div class="kpi-title">
+        Risk Score
+    </div>
+
+    <div
+        class="kpi-value"
+        id="riskScore">
+
+        --
+
+    </div>
+
+    <div
+        class="kpi-delta"
+        id="riskScoreText">
+
+        Waiting for Analysis
+
+    </div>
+
+</div>
+        <div class="kpi-delta positive">
+            Portfolio Stable
+        </div>
+
+    </div>
+
+</section>
+<!-- ===========================
+     MAIN GRID
+=========================== -->
+
+<div class="dashboard-grid">
+
+    <!-- ==================================
+         LEFT COLUMN
+    =================================== -->
+
+    <div class="left-column">
+
+        <!-- ===========================
+             AI SIGNAL CENTER
+        ============================ -->
+
+        <section class="glass-card ai-signal-section">
+
+            <div class="section-header">
+
+                <h2>AI Signal Center</h2>
+
+                <span class="section-badge">
+                    Neural Intelligence
+                </span>
+
+            </div>
+
+            <div id="aiSignalBox" class="ai-signal-box">
+
+                <div class="signal-placeholder">
+
+                    Search a stock to generate
+                    AI recommendations.
+
+                </div>
+
+            </div>
+
+            <!-- Legacy compatibility -->
+            <div id="recommendation"
+                 style="display:none;">
+            </div>
+
+        </section>
+
+        <!-- ===========================
+             CHART AREA
+        ============================ -->
+
+        <section class="glass-card chart-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Advanced Market Analytics
+                    </h2>
+
+                    <span id="chartTicker">
+                        Select a Stock
+                    </span>
+
+                </div>
+
+                <div class="chart-tabs">
+
+                    <button class="chart-tab active">
+                        Candlestick
+                    </button>
+
+                    <button class="chart-tab">
+                        Volume
+                    </button>
+
+                    <button class="chart-tab">
+                        RSI
+                    </button>
+
+                    <button class="chart-tab">
+                        MACD
+                    </button>
+
+                    <button class="chart-tab">
+                        Prediction
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="chart"
+                 class="chart-container">
+
+            </div>
+
+        </section>
+
+        <!-- ===========================
+             PORTFOLIO HEATMAP
+        ============================ -->
+
+        <div
+    id="heatmapContainer"
+    class="heatmap-grid">
+
+    <div class="signal-placeholder">
+
+        Portfolio heatmap will appear here
+
+    </div>
+
+</div>
+
+            <div class="heatmap-grid">
+
+                <div class="heat-stock positive">
+
+                    <span>TCS</span>
+                    <strong>+5.2%</strong>
+
+                </div>
+
+                <div class="heat-stock positive">
+
+                    <span>RELIANCE</span>
+                    <strong>+2.1%</strong>
+
+                </div>
+
+                <div class="heat-stock negative">
+
+                    <span>INFY</span>
+                    <strong>-1.8%</strong>
+
+                </div>
+
+                <div class="heat-stock positive">
+
+                    <span>HDFC</span>
+                    <strong>+3.4%</strong>
+
+                </div>
+
+                <div class="heat-stock positive">
+
+                    <span>ICICI</span>
+                    <strong>+1.7%</strong>
+
+                </div>
+
+                <div class="heat-stock negative">
+
+                    <span>WIPRO</span>
+                    <strong>-2.3%</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ==================================
+         RIGHT COLUMN
+    =================================== -->
+
+    <div class="right-column">
+
+        <!-- ===========================
+             MARKET INTELLIGENCE
+        ============================ -->
+
+        <section class="glass-card intelligence-panel">
+
+            <div class="section-header">
+
+                <h2>
+                    Market Intelligence
+                </h2>
+
+            </div>
+
+            <div class="intel-item">
+
+                <span>
+                    Market Sentiment
+                </span>
+
+                <strong class="positive">
+                    Bullish
+                </strong>
+
+            </div>
+
+            <div class="intel-item">
+
+                <span>
+                    NIFTY Trend
+                </span>
+
+                <strong class="positive">
+                    Uptrend
+                </strong>
+
+            </div>
+
+            <div class="intel-item">
+
+                <span>
+                    Volatility
+                </span>
+
+                <strong>
+                    Moderate
+                </strong>
+
+            </div>
+
+            <div class="intel-divider"></div>
+
+            <h3>
+                Sector Rotation
+            </h3>
+
+            <div class="sector-item">
+
+                <span>IT</span>
+
+                <strong class="positive">
+                    +2.1%
+                </strong>
+
+            </div>
+
+            <div class="sector-item">
+
+                <span>Banking</span>
+
+                <strong class="positive">
+                    +1.6%
+                </strong>
+
+            </div>
+
+            <div class="sector-item">
+
+                <span>Auto</span>
+
+                <strong class="positive">
+                    +0.8%
+                </strong>
+
+            </div>
+
+            <div class="sector-item">
+
+                <span>Energy</span>
+
+                <strong class="negative">
+                    -0.4%
+                </strong>
+
+            </div>
+
+        </section>
+
+        <!-- ===========================
+             WATCHLIST
+        ============================ -->
+
+        <section class="glass-card watchlist-section">
+
+            <div class="section-header">
+
+                <h2>
+                    AI Watchlist
+                </h2>
+
+            </div>
+
+            <div class="watch-card">
+
+                <div>
+
+                    <h4>TCS</h4>
+
+                    <span>₹3812</span>
+
+                </div>
+
+                <div class="watch-score">
+
+                    89
+
+                </div>
+
+            </div>
+
+            <div class="watch-card">
+
+                <div>
+
+                    <h4>RELIANCE</h4>
+
+                    <span>₹2948</span>
+
+                </div>
+
+                <div class="watch-score">
+
+                    84
+
+                </div>
+
+            </div>
+
+            <div class="watch-card">
+
+                <div>
+
+                    <h4>INFY</h4>
+
+                    <span>₹1754</span>
+
+                </div>
+
+                <div class="watch-score">
+
+                    79
+
+                </div>
+
+            </div>
+
+            <div class="watch-card">
+
+                <div>
+
+                    <h4>HDFCBANK</h4>
+
+                    <span>₹1885</span>
+
+                </div>
+
+                <div class="watch-score">
+
+                    91
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ===========================
+             AI INSIGHTS
+        ============================ -->
+
+        <section class="glass-card insights-panel">
+
+            <div class="section-header">
+
+                <h2>
+                    AI Insights
+                </h2>
+
+            </div>
+
+            <ul
+    id="insightList"
+    class="insight-list">
+
+
+
+                <li>
+                    Banking sector showing strong momentum.
+                </li>
+
+                <li>
+                    Technology stocks remain bullish.
+                </li>
+
+                <li>
+                    AI confidence above 80%.
+                </li>
+
+                <li>
+                    Risk profile currently low.
+                </li>
+
+            </ul>
+
+        </section>
+
+    </div>
+
+</div>
+<!-- ===========================
+     TRADING CENTER
+=========================== -->
+
+<section class="glass-card trading-center">
+
+    <div class="section-header">
+
+        <h2>
+            AI Trading Center
+        </h2>
+
+        <span class="section-badge">
+            Smart Execution
+        </span>
+
+    </div>
+
+    <div class="trade-grid">
+
+        <!-- Left Side -->
+
+        <div class="trade-form">
+
+            <div class="form-group">
+
+                <label>
+                    Stock Symbol
+                </label>
+
+                <!-- Uses existing ticker input -->
+                <input
+                    type="text"
+                    id="tradeTickerDisplay"
+                    placeholder="Ticker"
+                    readonly>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Quantity
+                </label>
+
+                <input
+                    id="quantity"
+                    type="number"
+                    min="1"
+                    placeholder="Enter quantity">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Order Type
+                </label>
+
+                <select id="orderType">
+
+                    <option value="BUY">
+                        BUY
+                    </option>
+
+                    <option value="SELL">
+                        SELL
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button
+                id="executeBtn"
+                class="trade-btn"
+                onclick="executeTrade()">
+
+                Execute Trade
+
+            </button>
+
+        </div>
+
+        <!-- Right Side -->
+
+        <div class="trade-preview">
+
+            <h3>
+                Trade Preview
+            </h3>
+
+            <div class="preview-item">
+
+                <span>
+                    Estimated Cost
+                </span>
+
+                <strong>
+                    ₹ --
+                </strong>
+
+            </div>
+
+            <div class="preview-item">
+
+                <span>
+                    Risk Level
+                </span>
+
+                <strong
+    id="tradeRisk"
+    class="warning">
+
+    Waiting...
+
+</strong>
+
+            </div>
+
+            <div class="preview-item">
+
+                <span>
+                    AI Recommendation
+                </span>
+
+                <strong
+    id="tradeRecommendation"
+    class="positive">
+
+    Awaiting Analysis
+
+</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===========================
+     PORTFOLIO TABLE
+=========================== -->
+
+<section class="glass-card portfolio-section">
+
+    <div class="section-header">
+
+        <h2>
+            Portfolio Holdings
+        </h2>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table
+            id="portfolioTable"
+            class="modern-table">
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- ===========================
+     TRADE HISTORY
+=========================== -->
+
+<section class="glass-card history-section">
+
+    <div class="section-header">
+
+        <h2>
+            Trade History
+        </h2>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table
+            id="historyTable"
+            class="modern-table">
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- ===========================
+     FOOTER
+=========================== -->
+
+<footer class="dashboard-footer">
+
+    <div>
+
+        SmartGrow AI © 2026
+
+    </div>
+
+    <div>
+
+        AI-Powered Wealth Intelligence Platform
+
+    </div>
+
+</footer>
+
+</main>
+
+</div>
+
+<!-- ===========================
+     SCRIPTS
+=========================== -->
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/dashboard.js"></script>
+
+<script>
+
+/* Sidebar Mobile Toggle */
+
+function toggleSidebar() {
+
+    const sidebar =
+        document.getElementById("sidebar");
+
+    sidebar.classList.toggle("collapsed");
+
+}
+
+/* Fake active nav switch */
+
+document
+.querySelectorAll(".nav-item")
+.forEach(item => {
+
+    item.addEventListener("click", () => {
+
+        document
+        .querySelectorAll(".nav-item")
+        .forEach(el =>
+            el.classList.remove("active")
+        );
+
+        item.classList.add("active");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
