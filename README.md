@@ -18,7 +18,7 @@ real-time portfolio analytics, and a price alert system — all in a single-page
 
 ---
 
-![SmartGrow AI Dashboard](https://via.placeholder.com/900x480/050816/2563EB?text=SmartGrow+AI+Dashboard)
+![SmartGrow AI Dashboard](SmartGrow+AI+Dashboard.png)
 
 </div>
 
